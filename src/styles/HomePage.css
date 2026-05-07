@@ -1,0 +1,33 @@
+.home-page {
+  padding: 2rem 0;
+}
+
+.search-results {
+  margin-bottom: 1.25rem;
+  color: #c7d2fe;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.no-results {
+  margin: 2rem auto;
+  max-width: 600px;
+  padding: 1.5rem 1.25rem;
+  border-radius: 1.25rem;
+  background: rgba(30, 41, 59, 0.92);
+  color: #e2e8f0;
+  text-align: center;
+  font-size: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+@media (max-width: 640px) {
+  .home-page {
+    padding: 1.25rem 0;
+  }
+
+  .search-results,
+  .no-results {
+    font-size: 0.95rem;
+  }
+}
