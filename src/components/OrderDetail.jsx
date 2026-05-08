@@ -12,7 +12,7 @@ function OrderDetail() {
     const value = typeof price === 'number'
       ? price
       : parseFloat(String(price).replace(/[^0-9.-]+/g, ''));
-    return Number.isNaN(value) ? '0.00' : value.toFixed(2);
+    return Number.isNaN(value) ? 0 : value;
   };
 
   if (!order) {
@@ -45,7 +45,7 @@ function OrderDetail() {
             <h2>Order summary</h2>
             <p>{order.items.length} item{order.items.length === 1 ? '' : 's'}</p>
           </div>
-          <span className="order-total">${order.total.toFixed(2)}</span>
+          <span className="order-total">${formatPrice(order.total).toFixed(2)}</span>
         </div>
 
         <div className="order-details-row">
@@ -61,6 +61,10 @@ function OrderDetail() {
           <strong>{order.shipping.email || 'N/A'}</strong>
         </div>
         <div className="order-details-row">
+          <span>Shipping address</span>
+          <strong style={{ whiteSpace: 'pre-wrap' }}>{order.shipping.address || 'N/A'}</strong>
+        </div>
+        <div className="order-details-row">
           <span>Payment</span>
           <strong>{order.paymentMethod === 'card' ? 'Card' : 'PayPal'}</strong>
         </div>
@@ -70,7 +74,7 @@ function OrderDetail() {
           {order.items.map((item) => (
             <div key={item.id} className="order-item">
               <span>{item.quantity}x {item.name}</span>
-              <strong>${(parseFloat(formatPrice(item.price)) * item.quantity).toFixed(2)}</strong>
+              <strong>${(formatPrice(item.price) * item.quantity).toFixed(2)}</strong>
             </div>
           ))}
         </div>
