@@ -1,35 +1,97 @@
-.header-bar {
+.header {
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 28px;
   padding: 1.5rem 1.75rem;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(99, 102, 241, 0.1));
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(56, 189, 248, 0.12));
   backdrop-filter: blur(18px);
 }
 
-.header-content {
+.header-container {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.header-top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
 }
 
-.brand-mark {
-  width: 3.1rem;
-  height: 3.1rem;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(180deg, #8b5cf6 0%, #6366f1 100%);
-  color: #fff;
-  font-weight: 700;
-  border-radius: 1rem;
-  box-shadow: 0 16px 56px rgba(59, 130, 246, 0.18);
+.header-logo {
+  text-decoration: none;
+  color: #f8fafc;
 }
 
-.header-bar h1 {
+.header-title {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 1.7rem;
+  letter-spacing: 0.01em;
 }
 
-.header-bar p {
-  margin: 0.35rem 0 0;
-  color: #cbd5e1;
+.cart-icon-btn {
+  border: none;
+  background: rgba(15, 23, 42, 0.6);
+  color: #f8fafc;
+  font-size: 1.1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.cart-icon-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+}
+
+.cart-badge {
+  background: #f97316;
+  color: #0f172a;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.nav-link {
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.35);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.nav-link:hover {
+  background: rgba(99, 102, 241, 0.35);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .header-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+  }
+
+  .header-nav::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .header-nav::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.4);
+    border-radius: 999px;
+  }
 }
